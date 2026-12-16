@@ -32,7 +32,7 @@
     "quiqqer/frontend-users": "^2.13.4",
     "quiqqer/bricks": "^2.28.2",
     "quiqqer/gallery": "^2.2.2",
-    "quiqqer/presentation-bricks": "^2.3"
+    "quiqqer/presentation-bricks": "^2.10.0"
   },
   "suggest": {
     "quiqqer/shipping": "Enables shipping selection during checkout."
