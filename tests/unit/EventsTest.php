@@ -6,6 +6,7 @@ namespace QUI\ERP\Order\SimpleCheckout\Tests\Unit;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use QUI\Bricks\Brick;
 use QUI\ERP\Order\SimpleCheckout\Events;
 use QUI\Projects\Media;
 use QUI\Projects\Media\Image;
@@ -15,8 +16,14 @@ use QUI\Bricks\Manager as BrickManager;
 use QUI\Permissions\Permission;
 use ReflectionProperty;
 
+/**
+ * @phpstan-type BrickAreas array<string, list<array{brickId: int, customFields: string, uid: string}>>
+ */
 final class EventsTest extends TestCase
 {
+    /**
+     * @return iterable<string, array{string|null, BrickAreas}>
+     */
     public static function areaProvider(): iterable
     {
         yield 'empty attribute' => [null, []];
@@ -27,6 +34,9 @@ final class EventsTest extends TestCase
         ];
     }
 
+    /**
+     * @param BrickAreas $expectedAreas
+     */
     #[DataProvider('areaProvider')]
     public function testAddBrickToSiteNormalizesAndExtendsAreas(mixed $storedAreas, array $expectedAreas): void
     {
@@ -55,7 +65,7 @@ final class EventsTest extends TestCase
         Events::addBrickToSite($Site, 17, 'headerSuffix');
     }
 
-    public function testGetDemoBricksDataUsesProjectPlaceholder(): void
+    public function testGetDemoBricksDataUsesProjectPlaceholderAndSloganColors(): void
     {
         $Image = $this->createMock(Image::class);
         $Image->method('getUrl')->willReturn('/media/placeholder.png');
@@ -76,6 +86,15 @@ final class EventsTest extends TestCase
         self::assertSame('headerSuffix', $bricks[0]['assignedBrickArea']);
         self::assertSame('/media/placeholder.png', $bricks[0]['settings']['image']);
         self::assertStringContainsString('Seite 42', $bricks[0]['attributes']['description']);
+        self::assertSame('\\QUI\\PresentationBricks\\Controls\\WallpaperText', $bricks[4]['attributes']['type']);
+        self::assertJsonStringEqualsJsonString(
+            '{"type":"palette","id":"background"}',
+            $bricks[4]['settings']['bg-color']
+        );
+        self::assertJsonStringEqualsJsonString(
+            '{"type":"palette","id":"text"}',
+            $bricks[4]['settings']['fontColor']
+        );
         self::assertSame(
             '\\QUI\\Bricks\\Controls\\Slider\\CustomerReviewsSlider',
             $bricks[5]['attributes']['type']
@@ -130,8 +149,10 @@ final class EventsTest extends TestCase
         $Manager = $this->createMock(BrickManager::class);
         $Manager->expects(self::exactly(6))
             ->method('createBrickForProject')
-            ->willReturnCallback(static function (Project $BrickProject) use ($Project, &$nextBrickId): int {
+            ->willReturnCallback(static function (Project $BrickProject, Brick $Brick) use ($Project, &$nextBrickId): int {
                 self::assertSame($Project, $BrickProject);
+                self::assertStringStartsWith('Produkt Landingpage - ', $Brick->getAttribute('title'));
+                self::assertNotSame('content', $Brick->getAttribute('type'));
 
                 return ++$nextBrickId;
             });

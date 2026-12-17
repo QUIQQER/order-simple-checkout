@@ -44,7 +44,7 @@ class Events
                 $brickDataToSave['settings'] = $data['settings'];
             }
 
-            $Brick = new QUI\Bricks\Brick($brickDataToSave);
+            $Brick = new QUI\Bricks\Brick($data['attributes'] + ['settings' => $data['settings']]);
 
             $brickId = $BrickManager->createBrickForProject($Project, $Brick);
 
@@ -241,10 +241,10 @@ class Events
                 ],
                 'settings' => [
                     'minHeight' => '400px',
-                    "bg-color" => "#f5f5f5",
+                    'bg-color' => '{"type":"palette","id":"background"}',
                     "content-position" => "center",
                     'contentMaxWidth' => '600',
-                    'fontColor' => '',
+                    'fontColor' => '{"type":"palette","id":"text"}',
                     'general.fullWidth' => 1,
                     'general.noSpacing' => 1
                 ],

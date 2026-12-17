@@ -1,8 +1,20 @@
+.type-quiqqer-order-simple-checkout-types-productLandingPage {
+    --_landingPage-surface: var(--qui-colors-surface-subtle, light-dark(#f5f5f5, #252c35));
+    --_landingPage-card: var(--qui-colors-surface-card-subtle, var(--_landingPage-surface));
+    --_landingPage-accent: var(--qui-colors-primary, currentColor);
+    --_landingPage-icon: light-dark(
+        var(--_landingPage-accent),
+        color-mix(in srgb, var(--_landingPage-accent) 45%, currentColor)
+    );
+    --_landingPage-actionBackground: light-dark(rgb(0 0 0 / 3%), rgb(255 255 255 / 5%));
+}
+
 .quiqqer-orderSimpleCheckout-productLandingPage-product .product-data-more {
     display: none;
 }
 
-.quiqqer-orderSimpleCheckout-productLandingPage-product .product-visited-products {
+.quiqqer-orderSimpleCheckout-productLandingPage-product .product-visited-products,
+.quiqqer-orderSimpleCheckout-productLandingPage-product .product-similar-products:has(.quiqqer-products-control-visitedProducts) {
     display: none;
 }
 
@@ -11,7 +23,7 @@
 /********/
 /* header */
 .demo__product-landing-page__brick__header {
-    background-color: #f5f5f5;
+    background-color: var(--_landingPage-surface);
 }
 
 .demo__product-landing-page__brick__header .wallpaperTextArrow {
@@ -25,25 +37,37 @@
 }
 
 /* logo */
-.brick-container__demo__product-landing-page__brick__logo {
-    background: #f5f5f5;
+.type-quiqqer-order-simple-checkout-types-productLandingPage .brick-container__demo__product-landing-page__brick__logo {
+    background-color: var(--qui-tpl-brick-backgroundColor, var(--_landingPage-surface));
 }
 
 /* boxes */
 .demo__product-landing-page__brick__boxes .quiqqer-boxContentAdvanced-entry {
-    background: #f8f8f8;
+    background-color: var(--_landingPage-card);
     padding: 2rem 1rem;
     border-radius: 1rem;
 }
 
+.demo__product-landing-page__brick__boxes .quiqqer-boxContentAdvanced-entry-img .quiqqer-icon {
+    color: var(--_landingPage-icon);
+}
+
 /* product */
 .quiqqer-orderSimpleCheckout-productLandingPage-product {
-    background-color: #f5f5f5;
-    padding: 2rem;
+    background-color: var(--_landingPage-card);
+    padding: clamp(1rem, 4vw, 2rem);
     border-radius: 1rem;
 }
 
 .quiqqer-orderSimpleCheckout-productLandingPage-product .product-data .quiqqer-order-button-add {
-    background: #00000008;
+    background-color: var(--_landingPage-actionBackground);
     border: none;
+    max-width: 100%;
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+    white-space: normal;
+}
+
+.quiqqer-orderSimpleCheckout-productLandingPage-product .quiqqer-order-button-add-quantity {
+    white-space: nowrap;
 }
